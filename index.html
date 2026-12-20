@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML Demo · BitsRezzo Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="pill accent">HTML · CSS · JavaScript</span>
+        <span class="pill status" id="deploy-status"><i></i> Deployed via BitsDeploy</span>
+      </div>
+      <h1>Static HTML Demo</h1>
+      <p class="subtitle">Zero-dependency static site built into an unprivileged Nginx container and routed through BitsRezzo rootless Docker Compose.</p>
+      <div class="meta-strip">
+        <div class="meta-card"><span>Preview Host</span><b>html-demo.localhost</b></div>
+        <div class="meta-card"><span>Release</span><b id="release-id">v1.0.0</b></div>
+        <div class="meta-card"><span>Runtime</span><b>nginx-unprivileged</b></div>
+        <div class="meta-card"><span>Local Clock</span><b id="live-clock">--:--:--</b></div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Interactive Check</h2>
+        <p>Verify client-side JavaScript execution and responsive layout rendering right inside the container origin.</p>
+        <div class="check-row">
+          <button type="button" class="btn" id="ping-btn">Run DOM Check</button>
+          <span class="check-result" id="ping-result">Ready</span>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Security Profile</h2>
+        <ul class="clean-list">
+          <li>Non-root container (<code>USER 101</code>)</li>
+          <li>Dropped Linux capabilities (<code>cap_drop: ALL</code>)</li>
+          <li>Loopback-only host binding via Nginx</li>
+          <li>Hidden files &amp; <code>.env</code> denied by default</li>
+        </ul>
+      </article>
+      <article class="card wide">
+        <h2>Pipeline Summary</h2>
+        <div class="steps" id="pipeline-steps">
+          <div class="step done"><span>1</span><b>Git Import</b><small>Local disposable repository</small></div>
+          <div class="step done"><span>2</span><b>Detect</b><small>Static HTML → port 8080</small></div>
+          <div class="step done"><span>3</span><b>Compose Build</b><small>Multi-stage unprivileged Nginx</small></div>
+          <div class="step done"><span>4</span><b>Health &amp; Route</b><small>HTTP 200 → Nginx activated</small></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>BitsRezzo Hosting Server v3 · BitsDeploy 5.2.0-rc.1</span>
+      <span id="viewport-info">Viewport: checking…</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
